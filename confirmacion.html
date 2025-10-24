@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmación de Cita</title>
+  <link rel="stylesheet" href="style.css"> <!-- opcional -->
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f5f7fb;
+      color: #333;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #0066ff;
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a.whatsapp {
+      display: inline-block;
+      margin-top: 25px;
+      background-color: #25d366;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    a.whatsapp:hover {
+      background-color: #1ebe5c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>¡Tu cita ha sido agendada! 🎉</h1>
+    <p>Gracias por reservar tu sesión. Hemos recibido la información de tu cita.</p>
+    <p>Por favor, envía tu comprobante de pago para confirmar tu reserva.</p>
+
+    <a id="whatsappLink" class="whatsapp" target="_blank">Enviar comprobante por WhatsApp</a>
+  </div>
+
+  <script>
+    // Obtener parámetros de Calendly
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name') || 'Cliente';
+    const email = params.get('email') || '';
+    const eventName = params.get('event_type_name') || 'sesión';
+    const eventTime = params.get('event_start_time');
+
+    // Formatear la fecha y hora local
+    let fechaFormateada = '';
+    if (eventTime) {
+      const date = new Date(eventTime);
+      fechaFormateada = date.toLocaleString('es-CO', {
+        dateStyle: 'long',
+        timeStyle: 'short',
+        timeZone: 'America/Bogota'
+      });
+    }
+
+    // Crear mensaje para WhatsApp
+    const mensaje = `Hola, soy ${name}.%0AHe agendado una ${eventName} para el ${fechaFormateada}.%0AMi correo es: ${email}.%0ATe adjunto el comprobante de pago.%0A¡Gracias! 🙌`;
+
+    // Enlace a WhatsApp con mensaje
+    const numeroWhatsApp = "573118784747"; // 👈 tu número en formato internacional
+    const enlace = `https://wa.me/${numeroWhatsApp}?text=${mensaje}`;
+    document.getElementById("whatsappLink").href = enlace;
+  </script>
+</body>
+</html>
