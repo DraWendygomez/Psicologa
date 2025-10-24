@@ -1,0 +1,92 @@
+/* ============================
+   Estilos para sección CONTÁCTAME
+   Autor: Fabián Esteban García Espitia
+   ============================ */
+
+.contacto-section {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f9fbfb;
+    color: #333;
+}
+
+.contacto-section h2 {
+    font-size: 2rem;
+    color: #2f6f68;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.contacto-section p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.contact-info {
+    background-color: #e8f2f1;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(47,111,104,0.15);
+}
+
+.contact-info h3 {
+    color: #2f6f68;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.contact-info p {
+    font-size: 1.05rem;
+    margin: 10px 0;
+}
+
+.contact-info i {
+    color: #4c8c86;
+    margin-right: 8px;
+}
+
+.contact-info a {
+    color: #1a7f72;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact-info a:hover {
+    color: #0f5c52;
+    text-decoration: underline;
+}
+
+/* --- BOTÓN FLOTANTE WHATSAPP --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.whatsapp-float img {
+    width: 55px;
+    height: 55px;
+    transition: transform 0.3s;
+}
+
+.whatsapp-float img:hover {
+    transform: scale(1.1);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+    .contact-info {
+        padding: 20px;
+        font-size: 0.95rem;
+    }
+
+    .contacto-section h2 {
+        font-size: 1.6rem;
+    }
+}

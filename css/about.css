@@ -55,16 +55,23 @@ body {
 }
 
 .about-imagen {
-    flex: 1 1 350px;
-    text-align: center;
+    display: flex;
+    justify-content: center; /* centra horizontalmente */
+    align-items: center;      /* centra verticalmente (por si el contenedor tiene altura) */
+    margin: 30px auto;        /* añade separación superior e inferior */
+    width: 100%;
 }
 
 .about-imagen img {
+    max-width: 320px; /* controla el tamaño máximo */
     width: 100%;
-    max-width: 380px;
+    height: auto;
     border-radius: 20px;
-    box-shadow: 0 0 20px rgba(76,140,134,0.4);
+    box-shadow: 0 0 20px rgba(76, 140, 134, 0.4);
+    object-fit: cover; /* asegura que se vea bien en diferentes resoluciones */
 }
+
+
 
 /* ======== SECCIÓN FORMACIÓN ======== */
 .formacion {
